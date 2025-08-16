@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Mensaje</title>
+</head>
+<body>
+    <h2 th:text="${mensaje}"></h2>
+    <div th:if="${pista}">
+        <b>Pista:</b> <span th:text="${pista}"></span>
+    </div>
+    <a href="/">Volver al inicio</a>
+</body>
+</html>

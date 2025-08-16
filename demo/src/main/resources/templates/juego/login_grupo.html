@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login Grupo</title>
+    <style>
+        body {
+            background: #f7fafc;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #222;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 400px;
+            margin: 60px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 32px 28px 24px 28px;
+        }
+        h2 {
+            color: #007bff;
+            margin-bottom: 1em;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin: 12px 0 6px 0;
+            font-size: 1.1em;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-bottom: 14px;
+            font-size: 1em;
+        }
+        button[type="submit"] {
+            background: #007bff;
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-size: 1.1em;
+            margin-top: 10px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+        button[type="submit"]:hover {
+            background: #0056b3;
+        }
+        .error {
+            color: #d32f2f;
+            background: #ffebee;
+            border-radius: 6px;
+            padding: 10px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Iniciar sesión para responder la pregunta</h2>
+    <form th:action="@{/login}" method="post">
+        <input type="hidden" name="preguntaId" th:value="${preguntaId}" />
+        <label>Nombre del grupo:</label>
+        <input type="text" name="nombreGrupo" required />
+        <label>Contraseña:</label>
+        <input type="password" name="contrasena" required />
+        <button type="submit">Ingresar</button>
+    </form>
+    <div th:if="${error}" class="error">
+        <p th:text="${error}"></p>
+    </div>
+</div>
+</body>
+</html>

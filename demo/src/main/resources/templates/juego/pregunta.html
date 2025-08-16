@@ -1,0 +1,88 @@
+<!-- filepath: src/main/resources/templates/juego/pregunta.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Responder Pregunta</title>
+    <style>
+        body {
+            background: #f7fafc;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #222;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 480px;
+            margin: 60px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 32px 28px 24px 28px;
+        }
+        h1 {
+            font-size: 2em;
+            color: #007bff;
+            margin-bottom: 1em;
+        }
+        form label {
+            display: block;
+            margin: 12px 0 8px 0;
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+        input[type="radio"] {
+            margin-right: 8px;
+        }
+        button[type="submit"] {
+            background: #28a745;
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-size: 1.1em;
+            margin-top: 18px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button[type="submit"]:hover {
+            background: #218838;
+        }
+        a.button {
+            display: inline-block;
+            background: #007bff;
+            color: #fff !important;
+            padding: 12px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 1.1em;
+            margin-top: 18px;
+            transition: background 0.2s;
+            border: none;
+        }
+        a.button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 th:text="${pregunta.pregunta}"></h1>
+    <form th:action="@{|/pregunta/${pregunta.id}/responder|}" method="post">
+        <label>
+            <input type="radio" name="respuesta" value="A" required/> <span th:text="${pregunta.respuestaA}"></span>
+        </label>
+        <label>
+            <input type="radio" name="respuesta" value="B"/> <span th:text="${pregunta.respuestaB}"></span>
+        </label>
+        <label>
+            <input type="radio" name="respuesta" value="C"/> <span th:text="${pregunta.respuestaC}"></span>
+        </label>
+        <label>
+            <input type="radio" name="respuesta" value="D"/> <span th:text="${pregunta.respuestaD}"></span>
+        </label>
+        <button type="submit">Responder</button>
+    </form>
+    <a th:href="@{/juego}" class="button">Ver puntuación</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Preguntas</title>
+    <style>
+        body {
+            background: #f7fafc;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #222;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 520px;
+            margin: 60px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 32px 28px 24px 28px;
+        }
+        h2 {
+            color: #007bff;
+            margin-bottom: 1em;
+            text-align: center;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            margin: 14px 0;
+        }
+        a.pregunta-link {
+            color: #007bff;
+            font-size: 1.1em;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        a.pregunta-link:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+        .admin-btns {
+            margin-top: 32px;
+            text-align: center;
+        }
+        .admin-btns a button {
+            background: #007bff;
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-size: 1.1em;
+            margin: 0 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .admin-btns a button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Lista de preguntas</h2>
+    <ul>
+        <li th:each="pregunta : ${preguntas}">
+            <a th:href="@{|/login?preguntaId=${pregunta.id}|}" th:text="${pregunta.pregunta}" class="pregunta-link"></a>
+        </li>
+    </ul>
+    <div class="admin-btns">
+        <a th:href="@{/admin/preguntas}">
+            <button>Agregar/Administrar Preguntas</button>
+        </a>
+        <a th:href="@{/admin/grupos}">
+            <button>Agregar/Administrar Grupos</button>
+        </a>
+    </div>
+</div>
+</body>
+</html>

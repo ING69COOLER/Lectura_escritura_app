@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Administrar Grupos</title>
+    <style>
+        body {
+            background: #f7fafc;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #222;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 32px 28px 24px 28px;
+        }
+        h1, h2 {
+            color: #007bff;
+            margin-bottom: 1em;
+            text-align: center;
+        }
+        form {
+            margin-bottom: 32px;
+            background: #f1f8ff;
+            padding: 18px 18px 8px 18px;
+            border-radius: 10px;
+        }
+        form input[type="text"], form input[type="password"] {
+            width: 96%;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-bottom: 12px;
+            font-size: 1em;
+        }
+        form button[type="submit"] {
+            background: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-size: 1em;
+            margin-top: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        form button[type="submit"]:hover {
+            background: #0056b3;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 18px;
+        }
+        th, td {
+            border: 1px solid #e0e0e0;
+            padding: 8px 6px;
+            text-align: center;
+        }
+        th {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        tr:nth-child(even) {
+            background: #f7fafc;
+        }
+        .admin-links {
+            text-align: center;
+            margin-top: 18px;
+        }
+        .admin-links a {
+            margin: 0 8px;
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .admin-links a:hover {
+            text-decoration: underline;
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Crear Grupo</h1>
+    <form th:action="@{/admin/grupos}" th:object="${grupo}" method="post">
+        Nombre: <input th:field="*{nombreGrupo}" required/><br/>
+        Contraseña: <input th:field="*{contrasena}" required/><br/>
+        <button type="submit">Guardar</button>
+    </form>
+    <h2>Grupos existentes</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Nombre</th><th>Contraseña</th><th>Preguntas Correctas</th>
+        </tr>
+        <tr th:each="g : ${grupos}">
+            <td th:text="${g.id}"></td>
+            <td th:text="${g.nombreGrupo}"></td>
+            <td th:text="${g.contrasena}"></td>
+            <td th:text="${g.preguntasCorrectas}"></td>
+        </tr>
+    </table>
+    <div class="admin-links">
+        <a th:href="@{/admin/grupos}">Ir a grupos</a>
+        <a th:href="@{/admin/preguntas}">Ir a preguntas</a>
+        <a href="/">Volver al inicio</a>
+    </div>
+</div>
+</body>
+</html>
